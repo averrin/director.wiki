@@ -20,6 +20,7 @@ The best place to understand, what is sequence, is [Sequencer's Wiki](https://gi
 * Some arguments can use variables with other type. E.g. position also accepts "token" variables.
 * "Expression" variables are suitable for any argument type. Just use JavaScript like you have `() =>` before it. You also can refer to other variables by name.
 * Variables are accessible inside "code" arguments, e.g. for `thenDo`
+* You can reorder sections using drag'n'drop (Handles are on the left with "move" icon)
 
 ## Actions
 There are two types of actions:
@@ -35,8 +36,22 @@ This type of actions can be fired not only manually, but also by a hook. They wi
 
 %example with hookData%
 
+### Tips
+* You can use actions either only for selecting groups of tokens/tiles or for firing actions like "play sequence"/"stop effect" ignoring targets argument.
+* Actions are stored in a scene's data, so you can copy them between scenes using export/import feature.
+* You can reorder actions using drag'n'drop
+* If you have a complex MATT trigger, you can call it from an action instead of having `on click` tile on the scene.
+
 ## Hooks
 Director's hooks are wrappers around Foundry's Hooks system. There are two main additions: targets filter (like in actions) and `test` function. You can use "generic" hooks and write your own trigger condition. Property `args` contains the list of original hook's arguments.
+
 With `onTokenProperty` & `onActorProperty` you can use "data path" like for `getProperty` like `attributes.hp.value`. Roots for these paths are `token.data` and `actor.data.data` respectively. Under the hood, it uses the same `hookData.prevData` property to compare.
+
 Others are just shortcuts for comparing hp and coordinates.
+
 Very important point: hook's target is always a token, even for `updateActor`. It enables using hooks for starting sequences. But there is the known bug: if you have 2+ tokens linked to one actor (e.g. a bunch of goblins) and kills them all, your `onHit`/`onDeath` hooks will be fired for every token even if they don't match the filter. I hope, I'll figure out ho to fix it.
+
+### Tips
+* You can use `console.log` in hook's `test` or sequences "expression"/"code" arguments for debugging `hookData`
+* "Generic" hooks can be used for dynamic conditions like "lost more than half hp" or "change of 3rd-party modules flag"
+* Hooks are stored in a scene's data, so you can copy them between scenes using export/import feature.
