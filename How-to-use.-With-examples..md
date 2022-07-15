@@ -35,6 +35,8 @@ This type of actions can be fired not only manually, but also by a hook. They wi
 
 %example with hookData%
 
-### Tips:
-* with `onTokenProperty` & `onActorProperty` you can use "data path" like for `getProperty` like `attributes.hp.value`. Roots for these paths are `token.data` and `actor.data.data` respectively. Under the hood, it uses the same `hookData.prevData` property to compare.
-* "
+## Hooks
+Director's hooks are wrappers around Foundry's Hooks system. There are two main additions: targets filter (like in actions) and `test` function. You can use "generic" hooks and write your own trigger condition. Property `args` contains the list of original hook's arguments.
+With `onTokenProperty` & `onActorProperty` you can use "data path" like for `getProperty` like `attributes.hp.value`. Roots for these paths are `token.data` and `actor.data.data` respectively. Under the hood, it uses the same `hookData.prevData` property to compare.
+Others are just shortcuts for comparing hp and coordinates.
+Very important point: hook's target is always a token, even for `updateActor`. It enables using hooks for starting sequences. But there is the known bug: if you have 2+ tokens linked to one actor (e.g. a bunch of goblins) and kills them all, your `onHit`/`onDeath` hooks will be fired for every token even if they don't match the filter. I hope, I'll figure out ho to fix it.
