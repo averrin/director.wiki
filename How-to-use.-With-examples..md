@@ -1,4 +1,4 @@
-# Features
+# Features overview
 You should try Director if you want to:
 * Easily manage [Tagger](https://github.com/fantasycalendar/FoundryVTT-Tagger)'s tags on your token/tiles
 * Create and run [Sequencer](https://github.com/fantasycalendar/FoundryVTT-Sequencer)-based effects (e.g. using JB2A) without code
@@ -55,3 +55,11 @@ Very important point: hook's target is always a token, even for `updateActor`. I
 * You can use `console.log` in hook's `test` or sequences "expression"/"code" arguments for debugging `hookData`
 * "Generic" hooks can be used for dynamic conditions like "lost more than half hp" or "change of 3rd-party modules flag"
 * Hooks are stored in a scene's data, so you can copy them between scenes using export/import feature.
+
+# Selection Tab
+# Hooks Tab
+# Actions Tab
+# Sequences Tab
+# Import Tab
+
+# Step-by-step example
