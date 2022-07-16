@@ -1,7 +1,7 @@
 # Features overview
 You should try Director if you want to:
 * Easily manage [Tagger](https://github.com/fantasycalendar/FoundryVTT-Tagger)'s tags on your token/tiles
-* Create and run [Sequencer](https://github.com/fantasycalendar/FoundryVTT-Sequencer)-based effects (e.g. using JB2A) without code
+* Create and run [Sequencer](https://github.com/fantasycalendar/FoundryVTT-Sequencer)-based effects (e.g. using [JB2A](https://www.patreon.com/JB2A/posts)) without code
 * Have your actions like toggling tiles or running [Monk](https://github.com/ironmonk88/monks-active-tiles)'s triggers organized instead of on-scene buttons.
 * Bind these actions/effect with hook events
 
