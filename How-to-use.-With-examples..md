@@ -58,7 +58,11 @@ Very important point: hook's target is always a token, even for `updateActor`. I
 * Hooks are stored in a scene's data, so you can copy them between scenes using export/import feature.
 
 # Selection Tab
+This tab's purpose is mostly about managing tags. It shows your selected tokens/tiles with some info, useful buttons and assigned tags. There is an important panel with "mutual" tags, that contains the intersection of tags on selected items. You can add/delete tags in that field, and it will be applied to every selected object.
+
 # Hooks Tab
+Despite the tricky nature of hooks, this tab is pretty straightforward. Hit the "add" button, name it, choose event, objects filter and finally enable the hook. Enabled hooks will be installed on scene load (or on click on the toggle) and uninstalled on scene changing. If you want to debug hooks without binding it with action, just open the console, it has a quite informative output.
+
 # Actions Tab
 # Sequences Tab
 # Import Tab
