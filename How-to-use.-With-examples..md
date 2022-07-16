@@ -63,7 +63,9 @@ This tab's purpose is mostly about managing tags. It shows your selected tokens/
 # Hooks Tab
 Despite the tricky nature of hooks, this tab is pretty straightforward. Hit the "add" button, name it, choose event, objects filter and finally enable the hook. Enabled hooks will be installed on scene load (or on click on the toggle) and uninstalled on scene changing. If you want to debug hooks without binding it with action, just open the console, it has a quite informative output.
 
-Available events:
+<details>
+  <summary>Available events</summary>
+
 * **onHit** -- current hp.value is lower than previous. Diff is greater than `threshold` [updateActor]
 * **onHeal** -- current hp.value is greater than previous. Diff is greater than `threshold` [updateActor]
 * **onDeath** -- current hp.value is zero [updateActor]
@@ -72,12 +74,14 @@ Available events:
 * **onActorProperty** -- current `property` value is greater than previous. Diff is greater than `threshold` [updateActor]
 * **onUpdateToken** -- `test` expression is `true` [updateToken]
 * **onUpdateActor** -- `test` expression is `true`  [updateActor]
-
+</details>
 
 # Actions Tab
 This tab should be your control panel for the scene. You can normally CRUD your actions, reorder or fire them. 
 
-Available targets (the same as for hooks). The list is long, but self-explanatory.
+<details>
+  <summary>Available targets (the same as for hooks). The list is long, but self-explanatory.</summary>
+
 * All Controlled
 * Random Controlled
 * First Controlled
@@ -91,8 +95,10 @@ Available targets (the same as for hooks). The list is long, but self-explanator
 * All Tiles
 * Tagger
 * Hook
+</details>
+<details>
+  <summary>Available action types</summary>
 
-Available action types:
 - Execute a trigger [requires MATT]
 - Toggle visibility
 - Hide
@@ -107,6 +113,7 @@ Available action types:
     - By object
     - By target
     - By source
+</details>
 
 # Sequences Tab
 This is the most control-filled tab, but most of its work is related to the Sequencer.
