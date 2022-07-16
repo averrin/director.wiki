@@ -92,7 +92,7 @@ Available targets (the same as for hooks). The list is long, but self-explanator
 * Tagger
 * Hook
 
-Available actions:
+Available action types:
 - Execute a trigger [requires MATT]
 - Toggle visibility
 - Hide
@@ -109,6 +109,247 @@ Available actions:
     - By source
 
 # Sequences Tab
+This is the most control-filled tab, but most of its work is related to the Sequencer.
+
+Current status of Sequencer's support:
+<details>
+  <summary>Effects</summary>
+
+### Generic Methods
+- [x] Wait Until Finished
+- [x] Async
+- [x] Repeats
+- [x] Play if
+- [x] Delay
+- [x] Fade In
+- [x] Fade Out
+- [x] Duration
+- [x] Opacity
+- [x] Start Time
+- [x] Start Time Percentage
+- [x] End Time
+- [x] End Time Percentage
+- [x] Time Range
+- [x] Locally
+- [ ] For Users
+### Effect Methods
+- [ ] Base folder
+- [x] File
+- [x] From
+- [x] At location
+- [x] Attach To
+- [x] Rotate Towards
+- [x] Stretch To
+- [x] Move Towards
+- [x] Move Speed
+- [x] Snap to Grid
+- [x] Offset
+- [x] Sprite Offset
+- [x] Zero Sprite Rotation
+- [x] Persist
+- [x] No Loop
+- [x] Extra End Duration
+- [x] Origin
+- [x] Name
+- [x] Private
+- [x] Missed
+- [ ] Add override
+- [ ] Set mustache
+- [x] Size (partially)
+- [x] Scale
+- [x] Scale In
+- [x] Scale Out
+- [x] Scale To Object
+- [x] Anchor (partially)
+- [x] Sprite Anchor (partially)
+- [x] Center
+- [x] Mirror
+- [x] Randomize mirror
+- [x] Rotate
+- [x] Rotate In
+- [x] Rotate Out
+- [x] Random rotation
+- [x] Playback rate
+- [x] Below tokens
+- [x] Below tiles
+- [x] Above lighting
+- [x] Z-Index
+- [ ] Animate Property
+- [ ] Loop Property
+- [ ] Filter
+- [x] Tint (without picker)
+- [x] Screen Space
+- [x] Screen Space Above UI
+- [x] Screen Space Position
+- [x] Screen Space Anchor
+- [ ] Screen Space Scale
+- [x] Text (fill + fontSize)
+- [x] XRay
+- [x] Mask
+</details>
+
+<details>
+  <summary>Animation</summary>
+
+### Generic Methods
+- [x] Wait Until Finished
+- [x] Async
+- [x] Repeats
+- [x] Play if
+- [x] Delay
+- [x] Opacity
+- [x] Fade In
+- [x] Fade Out
+- [x] Duration
+- [x] Volume
+- [x] Fade In Audio
+- [x] Audio Out Audio
+### Animation Methods
+- [x] On
+- [x] Move Towards
+- [x] Move Speed
+- [x] Rotate Towards
+- [x] Teleport To
+- [x] Offset
+- [x] Closest Square
+- [x] Snap to Grid
+- [x] Rotate
+- [x] Rotate In
+- [x] Rotate Out
+- [x] Tint
+- [x] Hide
+- [x] Show
+</details>
+
+<details>
+  <summary>Sound</summary>
+
+### Generic Methods
+- [x] Wait Until Finished
+- [x] Async
+- [x] Repeats
+- [x] Play if
+- [x] Delay
+- [x] Duration
+- [x] Volume
+- [x] Fade In Audio
+- [x] Audio Out Audio
+- [x] Start Time
+- [x] Start Time Percentage
+- [x] End Time
+- [x] End Time Percentage
+- [x] Time Range
+- [x] Locally
+- [ ] For Users
+### Sound methods
+- [ ] Base folder
+- [x] File
+- [ ] Add override
+- [ ] Set mustache
+</details>
+
+Some things, that can be unintuitive:
+## Variables
+The main purpose of the "variables" feature is keeping reference of manually picked position from different sections. But also, it's a good way to keep your delays or other timings in one place. In addition, variables enables overriding from actions. It can be useful if you want to play the same sequences in different cases with different sets of targets.
+If there is any variable with suitable type, hash bang sign near the argument field will be dark cyan. It means that you can click on it and input will become a variable selector. This mode is indicated by "@" sign.
+
+Argument & variable types:
+<details>
+  <summary>position</summary>
+
+options:
+* First Controlled
+* Last Controlled
+* First Target
+* Last Target
+* Manual
+* Fixed
+* Tagger
+
+suitable variable types:
+* position
+* token
+* tile
+* expression
+</details>
+<details>
+  <summary>offset</summary>
+
+suitable variable types:
+* offset
+* size
+* position
+* expression
+</details>
+<details>
+  <summary>size</summary>
+
+suitable variable types:
+* offset
+* size
+* position
+* expression
+</details>
+<details>
+  <summary>placeable</summary>
+
+suitable variable types:
+* placeable
+* token
+* tile
+* expression
+</details>
+<details>
+  <summary>token</summary>
+
+options:
+* First Controlled
+* Last Controlled
+* First Target
+* Last Target
+* Tagger
+* Id or Name
+
+suitable variable types:
+* token
+* expression
+</details>
+<details>
+  <summary>tile</summary>
+
+options:
+* First Controlled
+* Last Controlled
+* Tagger
+* Id or Name
+
+suitable variable types:
+* tile
+* expression
+</details>
+<details>
+  <summary>Other types</summary>
+
+* **bool** var_types: ["bool", "expression"]
+* **effect_file** var_types: ["effect_file", "expression"]
+* **sound_file** var_types: ["sound_file", "expression"]
+* **int** var_types: ["int", "expression"]
+* **float** var_types: ["float", "int", "expression"]
+* **macro** var_types: ["macro", "string", "expression"]
+* **string** var_types: ["string", "expression"]
+* **color** var_types: ["string", "color", "expression"]
+* **code** var_types: ["code", "string", "expression"]
+* **expression** var_types: ["expression"]
+* **token-magic** var_types: ["token-magic", "string", "expression"]
+</details>
+
+## Preload
+This button started [preloading](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki/Sequencer-Preloader) for the selected sequence. It preloads for you and the clients in parallel.
+
+## Stop persists
+This button calls `Sequencer.EffectManager.endEffects({origin: "sequenceId"})`.
+
 # Import Tab
+You can drop files right on the drop area, or click it and choose files through file dialog. Files will be parsed and Director will suggest buttons to import entities. Hooks, actions and "in scene" sequences will be imported into the current scene. **Please don't import the same entities more than one time.** 
 
 # Step-by-step example
