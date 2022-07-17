@@ -21,7 +21,7 @@ The best place to understand, what is sequence, is [Sequencer's Wiki](https://gi
 * "Expression" variables are suitable for any argument type. Just use JavaScript like you have `() =>` before it. You also can refer to other variables by name.
 * Variables are accessible inside "code" arguments, e.g. for `thenDo`
 * You can reorder sections using drag'n'drop (Handles are on the left with "move" icon)
-* In addition to built-in Sequencer's sections, Director has TokenMagicFX integration. It's pretty basic, but useful.
+* In addition to built-in Sequencer's sections, Director has [TokenMagicFX](https://github.com/Feu-Secret/Tokenmagic) integration. It's pretty basic, but useful.
 
 ## Actions
 There are two types of actions:
@@ -74,6 +74,7 @@ Despite the tricky nature of hooks, this tab is pretty straightforward. Hit the 
 * **onActorProperty** -- current `property` value is greater than previous. Diff is greater than `threshold` [updateActor]
 * **onUpdateToken** -- `test` expression is `true` [updateToken]
 * **onUpdateActor** -- `test` expression is `true`  [updateActor]
+* **setInterval** -- It calls `test` every `interval` milliseconds. You can use dynamic interval, e.g. `(Math.floor(Math.random() * 5) + 1)*1000` for random delay each time.
 </details>
 
 # Actions Tab
