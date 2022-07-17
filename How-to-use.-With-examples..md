@@ -81,6 +81,8 @@ Despite the tricky nature of hooks, this tab is pretty straightforward. Hit the 
 * **setInterval** -- It calls `test` every `interval` milliseconds. You can use dynamic interval, e.g. `(Math.floor(Math.random() * 5) + 1)*1000` for random delay each time.
 </details>
 
+https://user-images.githubusercontent.com/426007/179400085-c8d28464-320d-473d-a1c5-4e6dbc846f4c.mp4
+
 # Actions Tab
 This tab should be your control panel for the scene. You can normally CRUD your actions, reorder or fire them. 
 
