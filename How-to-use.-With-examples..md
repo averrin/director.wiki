@@ -64,6 +64,9 @@ https://user-images.githubusercontent.com/426007/179396707-180dfac8-0832-4bb7-a4
 
 <div><video controls src="https://user-images.githubusercontent.com/426007/179396709-3fd104f3-56f3-48b1-81ad-7fae2908c575.mp4" muted="false"></video></div>
 
+![assign-tags](https://user-images.githubusercontent.com/426007/179397341-379d2c76-ef35-4632-b9dd-5d06903e9da7.gif)
+
+
 # Hooks Tab
 Despite the tricky nature of hooks, this tab is pretty straightforward. Hit the "add" button, name it, choose event, objects filter and finally enable the hook. Enabled hooks will be installed on scene load (or on click on the toggle) and uninstalled on scene changing. If you want to debug hooks without binding it with action, just open the console, it has a quite informative output.
 
