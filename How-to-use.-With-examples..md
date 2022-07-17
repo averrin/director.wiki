@@ -33,7 +33,7 @@ A little more complicated case has a sequence as an action. As an additional arg
 ### Hook-driven
 This type of actions can be fired not only manually, but also by a hook. They will be explained later. But the main deal here is if action should play sequence, the hook target will override the selected variable and also adds a new one, `hookData` with hook arguments that can be used inside "expression" or "code" arguments.
 
-%example with hookData%
+[![hookdata-demo](https://user-images.githubusercontent.com/426007/179399854-627b285e-ebd5-4b0d-9ee9-16efd2f75348.gif)](https://user-images.githubusercontent.com/426007/179399857-7b0da86d-3b9c-475b-89d3-a1e966608d59.mp4)
 
 ### Tips
 * You can use actions either only for selecting groups of tokens/tiles or for firing actions like "play sequence"/"stop effect" ignoring targets argument.
@@ -49,6 +49,9 @@ With `onTokenProperty` & `onActorProperty` you can use "data path" like for `get
 Others are just shortcuts for comparing hp and coordinates.
 
 Very important point: hook's target is always a token, even for `updateActor`. It enables using hooks for starting sequences. But there is the known bug: if you have 2+ tokens linked to one actor (e.g. a bunch of goblins) and kills them all, your `onHit`/`onDeath` hooks will be fired for every token even if they don't match the filter. I hope, I'll figure out ho to fix it.
+
+
+https://user-images.githubusercontent.com/426007/179399883-4ca8e6b6-d830-4e99-bc8b-d2d59dd8f445.mp4 (gif is too big for github=( )
 
 ### Tips
 * You can use `console.log` in hook's `test` or sequences "expression"/"code" arguments for debugging `hookData`
@@ -116,6 +119,8 @@ This tab should be your control panel for the scene. You can normally CRUD your 
     - By target
     - By source
 </details>
+
+[![seq-targets](https://user-images.githubusercontent.com/426007/179399922-64baf048-10b3-49f2-980f-cdc130f19433.gif)](https://user-images.githubusercontent.com/426007/179399925-9cc85618-1412-4718-b5f8-80fd9099dfe5.mp4)
 
 # Sequences Tab
 This is the most control-filled tab, but most of its work is related to the Sequencer.
