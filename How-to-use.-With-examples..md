@@ -363,6 +363,8 @@ This button started [preloading](https://github.com/fantasycalendar/FoundryVTT-S
 ## Stop persists
 This button calls `Sequencer.EffectManager.endEffects({origin: "sequenceId"})`.
 
+[![seq-wall](https://user-images.githubusercontent.com/426007/179400027-7e61c46c-0dc5-4b0c-98d5-5ac52b7d9183.gif)](https://user-images.githubusercontent.com/426007/179400039-db676838-57da-43e9-8124-5273ce59cb96.mp4)
+
 # Import Tab
 You can drop files right on the drop area, or click it and choose files through file dialog. Files will be parsed and Director will suggest buttons to import entities. Hooks, actions and "in scene" sequences will be imported into the current scene. **Please don't import the same entities more than one time.** 
 [![import-demo](https://user-images.githubusercontent.com/426007/179399707-4fc8d38c-4b4d-495a-b7b8-688b525c4e31.gif)](https://user-images.githubusercontent.com/426007/179399709-57337185-acf3-401c-82e7-f1a0ebdb558a.mp4)
