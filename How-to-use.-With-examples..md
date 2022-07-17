@@ -60,12 +60,8 @@ Very important point: hook's target is always a token, even for `updateActor`. I
 # Selection Tab
 This tab's purpose is mostly about managing tags. It shows your selected tokens/tiles with some info, useful buttons and assigned tags. There is an important panel with "mutual" tags, that contains the intersection of tags on selected items. You can add/delete tags in that field, and it will be applied to every selected object.
 
-https://user-images.githubusercontent.com/426007/179396707-180dfac8-0832-4bb7-a407-f9429bc30088.mp4
-
-<div><video controls src="https://user-images.githubusercontent.com/426007/179396709-3fd104f3-56f3-48b1-81ad-7fae2908c575.mp4" muted="false"></video></div>
-
-![assign-tags](https://user-images.githubusercontent.com/426007/179397341-379d2c76-ef35-4632-b9dd-5d06903e9da7.gif)
-
+[![assign-tags](https://user-images.githubusercontent.com/426007/179397341-379d2c76-ef35-4632-b9dd-5d06903e9da7.gif)](https://user-images.githubusercontent.com/426007/179397503-19a079c6-4421-42ee-b051-3562655dbe15.mp4)
+[![selection-tricks](https://user-images.githubusercontent.com/426007/179397398-4f11c440-00ab-4e9b-89cb-a1662059254b.gif)](https://user-images.githubusercontent.com/426007/179397640-305e27d7-12f5-4d3f-9af2-a9522348c7db.mp4)
 
 # Hooks Tab
 Despite the tricky nature of hooks, this tab is pretty straightforward. Hit the "add" button, name it, choose event, objects filter and finally enable the hook. Enabled hooks will be installed on scene load (or on click on the toggle) and uninstalled on scene changing. If you want to debug hooks without binding it with action, just open the console, it has a quite informative output.
