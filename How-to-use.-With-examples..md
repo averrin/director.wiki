@@ -11,8 +11,6 @@ Demo: https://www.youtube.com/watch?v=dvVQD84-wpE
 ## Sequences
 The best place to understand, what is sequence, is [Sequencer's Wiki](https://github.com/fantasycalendar/FoundryVTT-Sequencer/wiki). Director provides the visual editor for it.
 
-%video example here%
-
 ### Useful tips
 * By default, sequences are global, but you can move it into scene's data by the "In scene" toggle.
 * You can copy a one-line call or a full code of a sequence using the buttons on the right of the sequence's selector.
@@ -30,7 +28,7 @@ There are two types of actions:
 A simple action has some set of targets (tokens or tiles) and an action, like toggle visibility or killing. You can perform that action by the "play" button. Or just select targets by another one.
 A little more complicated case has a sequence as an action. As an additional argument, you can choose a variable that will be overridden by the action's target(s). If there are more than one target, the sequence will be called for each target.
 
-%example%
+[![simple-actions](https://user-images.githubusercontent.com/426007/179398068-6ad28653-b0cb-438f-9115-1ac5a66d1ba1.gif)](https://user-images.githubusercontent.com/426007/179398071-10fe3d70-b885-496a-bb72-89a9ff5e3310.mp4)
 
 ### Hook-driven
 This type of actions can be fired not only manually, but also by a hook. They will be explained later. But the main deal here is if action should play sequence, the hook target will override the selected variable and also adds a new one, `hookData` with hook arguments that can be used inside "expression" or "code" arguments.
@@ -362,5 +360,6 @@ This button calls `Sequencer.EffectManager.endEffects({origin: "sequenceId"})`.
 
 # Import Tab
 You can drop files right on the drop area, or click it and choose files through file dialog. Files will be parsed and Director will suggest buttons to import entities. Hooks, actions and "in scene" sequences will be imported into the current scene. **Please don't import the same entities more than one time.** 
+[![import-demo](https://user-images.githubusercontent.com/426007/179399707-4fc8d38c-4b4d-495a-b7b8-688b525c4e31.gif)](https://user-images.githubusercontent.com/426007/179399709-57337185-acf3-401c-82e7-f1a0ebdb558a.mp4)
 
-# Step-by-step example
+
