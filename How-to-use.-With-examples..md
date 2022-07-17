@@ -60,9 +60,9 @@ Very important point: hook's target is always a token, even for `updateActor`. I
 # Selection Tab
 This tab's purpose is mostly about managing tags. It shows your selected tokens/tiles with some info, useful buttons and assigned tags. There is an important panel with "mutual" tags, that contains the intersection of tags on selected items. You can add/delete tags in that field, and it will be applied to every selected object.
 
-https://user-images.githubusercontent.com/426007/179396707-180dfac8-0832-4bb7-a407-f9429bc30088.mp4
+<div><video controls src="https://user-images.githubusercontent.com/426007/179396707-180dfac8-0832-4bb7-a407-f9429bc30088.mp4" muted="false"></video></div>
 
-https://user-images.githubusercontent.com/426007/179396709-3fd104f3-56f3-48b1-81ad-7fae2908c575.mp4
+<div><video controls src="https://user-images.githubusercontent.com/426007/179396709-3fd104f3-56f3-48b1-81ad-7fae2908c575.mp4" muted="false"></video></div>
 
 # Hooks Tab
 Despite the tricky nature of hooks, this tab is pretty straightforward. Hit the "add" button, name it, choose event, objects filter and finally enable the hook. Enabled hooks will be installed on scene load (or on click on the toggle) and uninstalled on scene changing. If you want to debug hooks without binding it with action, just open the console, it has a quite informative output.
