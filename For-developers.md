@@ -1,17 +1,34 @@
 # Sequences API
 ```js
-await Director.playSequence("%Sequence name%", {"%variable%": "%value%"})
+await Director.playSequence("%Sequence name / id%", {"%variable%": "%value%"})
 ```
 Playing a sequence by name. You are also able to specify overrides for sequence's variables
 
 ```js
-await Director.getSequence("%Sequence name%", {"%variable%": "%value%"})
+await Director.getSequence("%Sequence name / id%", {"%variable%": "%value%"})
 ```
 Returns native Sequencer's sequence.
+
 ```js
-Director.findSequence("%Sequence name%")
+Director.findSequence("%Sequence name / id%")
 ```
 Returns [Director's sequence](https://github.com/averrin/director/blob/master/src/modules/Sequencer.js#L8) instance.
+
+
+```js
+Director.listSequences()
+```
+Returns all available for this scene (global + scene-specific) Director's sequences.
+
+```js
+Director.clearSceneData()
+```
+Clears all scene-specific data (actions, hooks, sequences)
+
+```js
+Director.clearGlobalData()
+```
+Clears global data (sequences)
 
 # Extension API
 You can find the examples here: https://github.com/averrin/director/blob/master/src/modules/Integrations.js
