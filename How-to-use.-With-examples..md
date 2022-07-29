@@ -1,3 +1,5 @@
+# actual for version 0.7
+
 # Features overview
 You should try Director if you want to:
 * Easily manage [Tagger](https://github.com/fantasycalendar/FoundryVTT-Tagger)'s tags on your token/tiles
