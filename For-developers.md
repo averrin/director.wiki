@@ -1,3 +1,5 @@
+# actual for version 0.7
+
 # Sequences API
 ```js
 await Director.playSequence("%Sequence name / id%", {"%variable%": "%value%"})
