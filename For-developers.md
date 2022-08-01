@@ -1,4 +1,4 @@
-# actual for version 0.7
+# actual for version 0.8
 
 # Sequences API
 ```js
