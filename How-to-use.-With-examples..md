@@ -1,4 +1,4 @@
-# actual for version 0.7
+# actual for version 0.8
 
 # Features overview
 You should try Director if you want to:
@@ -23,12 +23,15 @@ The best place to understand, what is sequence, is [Sequencer's Wiki](https://gi
 * You can reorder sections using drag'n'drop (Handles are on the left with "move" icon)
 * In addition to built-in Sequencer's sections, Director has [TokenMagicFX](https://github.com/Feu-Secret/Tokenmagic) integration. It's pretty basic, but useful.
 
+
 ## Actions
+![image](https://user-images.githubusercontent.com/426007/182159428-ff19c46e-8d2b-4511-9a31-f8482275e790.png)
+![image](https://user-images.githubusercontent.com/426007/182160069-f9467910-a533-4f13-8df0-e6c017fc3cb2.png)
 There are two types of actions:
 
 ### Simple
 A simple action has some set of targets (tokens or tiles) and an action, like toggle visibility or killing. You can perform that action by the "play" button. Or just select targets by another one.
-A little more complicated case has a sequence as an action. As an additional argument, you can choose a variable that will be overridden by the action's target(s). If there are more than one target, the sequence will be called for each target.
+A little more complicated case has a sequence as an action. As an additional argument, you can choose a variable that will be overridden by the action's target(s). If there are more than one target, the sequence will be called for each target (if a target input isn't blank/"no targets" or this action ignores targets at all)
 
 [![simple-actions](https://user-images.githubusercontent.com/426007/179398068-6ad28653-b0cb-438f-9115-1ac5a66d1ba1.gif)](https://user-images.githubusercontent.com/426007/179398071-10fe3d70-b885-496a-bb72-89a9ff5e3310.mp4)
 
@@ -78,9 +81,15 @@ Despite the tricky nature of hooks, this tab is pretty straightforward. Hit the 
 * **onMove** -- updates has "x", "y" or "elevation" property [updateToken]
 * **onTokenProperty** -- current `property` value is greater than previous. Diff is greater than `threshold` [updateToken]
 * **onActorProperty** -- current `property` value is greater than previous. Diff is greater than `threshold` [updateActor]
+* **onTokenPropertyProc** -- current `property` value is greater than previous. Diff is greater than `threshold`% [updateToken]
+* **onActorPropertyProc** -- current `property` value is greater than previous. Diff is greater than `threshold`% [updateActor]
 * **onUpdateToken** -- `test` expression is `true` [updateToken]
 * **onUpdateActor** -- `test` expression is `true`  [updateActor]
 * **setInterval** -- It calls `test` every `interval` milliseconds. You can use dynamic interval, e.g. `(Math.floor(Math.random() * 5) + 1)*1000` for random delay each time.
+
+
+* **onCeAdd** -- On add Convenient Effect
+* **onCeDelete** -- On remove Convenient Effect
 </details>
 
 https://user-images.githubusercontent.com/426007/179400085-c8d28464-320d-473d-a1c5-4e6dbc846f4c.mp4
@@ -192,8 +201,8 @@ Current status of Sequencer's support:
 - [x] Below tiles
 - [x] Above lighting
 - [x] Z-Index
-- [ ] Animate Property
-- [ ] Loop Property
+- [x] Animate Property
+- [x] Loop Property
 - [ ] Filter
 - [x] Tint (without picker)
 - [x] Screen Space
@@ -265,6 +274,16 @@ Current status of Sequencer's support:
 - [ ] Add override
 - [ ] Set mustache
 </details>
+
+Also, there are some custom sections and modifiers. They are independent of the Director module, so you can use exported code without it.
+* Toggle visibility, Show, Hide. With set `fadeDuration` it's animated (for 0.8 this arg isn't supported in code export)
+* Kill, Revive.
+* End Effects. It's wrapper for Sequencer's `endEffects` function.
+
+And from built-in integrations:
+* Toggle/Add/Remove TokenMagic filter
+* Set/Clear FxMaster weather effect
+* Toggle/Add/Remove Convenient Effect
 
 Some things, that can be unintuitive:
 ## Variables
