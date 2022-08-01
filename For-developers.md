@@ -23,6 +23,13 @@ Director.listSequences()
 Returns all available for this scene (global + scene-specific) Director's sequences.
 
 ```js
+Director.runAction("%Action name / id%")
+```
+Run action by name or ID
+
+# Fixes
+
+```js
 Director.clearSceneData()
 ```
 Clears all scene-specific data (actions, hooks, sequences)
@@ -40,7 +47,12 @@ Director.addSection({
   id: 'tmDel', // unique id
   group: "Token Magic", // sorting group
   label: 'Remove Token Magic', // name
-  args: [{ type: 'token', label: 'target' }, { type: 'token-magic', label: 'filter' }], // optional. list of arguments
+  multiplyMode: "self", // override value of "mode" for `multiply` modifier
+  args: [
+    { type: 'token', label: 'target' },
+    { type: 'token-magic', label: 'filter' },
+    { type: "obvious", label: "too", option: "packed into the last 'options' object argument", optional: true } // can contain "undefined" and omit from section calling
+  ], // optional. list of arguments
   thenDo: (args) => { // function for placing inside `thenDo` section
     const code = 'await TokenMagic.deleteFilters(target, filter);';
     const filter = args[1];
@@ -49,6 +61,11 @@ Director.addSection({
     const f = new AsyncFunction('target', 'filter', code);
     return async () => await f(target, filter);
   },
+  addSequence: (args) => { // calling if thenDo is missing. It returns sequence for placing inside `addSequence` section
+    let s = new globalThis.Sequence("director").wait(100);
+    return s;
+  }
+
   toCode: (args) => { // code string for copy as code
     if (args.length < 2) return '';
     return `\t.thenDo(async () => await TokenMagic.deleteFilters(${args[0]}, ${args[1]}))\n`;
@@ -85,6 +102,7 @@ Director.addAction({
   id: 'execute', // unique id
   label: 'Execute trigger', // action's name
   group: 'Active Tiles', // sorting group
+  ignoreTarget: false, // to not calc target (prevents "nothing selected" error) and calls action only once (ignoring count of targets)
   execute: (object, action, event) => { // actual code
   },
   args: [{ type: 'ce-effect', label: 'effect' }] // optional. arguments
